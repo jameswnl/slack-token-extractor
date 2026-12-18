@@ -254,6 +254,11 @@ Examples:
         action="store_true",
         help="Don't prompt to save tokens to file",
     )
+    parser.add_argument(
+        "--auto-save",
+        action="store_true",
+        help="Save tokens to file without prompting",
+    )
 
     args = parser.parse_args()
 
@@ -280,7 +285,9 @@ Examples:
     print(f"SLACK_MCP_XOXD_TOKEN={tokens['xoxd_token']}")
     print()
 
-    if not args.no_save:
+    if args.auto_save:
+        save_tokens(tokens, args.output)
+    elif not args.no_save:
         save_choice = input(f"Save to {args.output}? [Y/n]: ").strip().lower()
         if save_choice in ("", "y", "yes"):
             save_tokens(tokens, args.output)
